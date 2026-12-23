@@ -40,6 +40,9 @@
     .search-wrap{position:relative}.search-wrap span{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
     .search,.sort{width:100%;height:50px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);padding:0 16px}
     .search{padding-inline-start:44px}.search::placeholder{color:#8291b0}.sort{cursor:pointer}
+    .price-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(17,26,43,.62)}
+    .price-filter strong{font-size:.88rem;color:#cfe0ff}.price-filter input{width:145px;max-width:calc(50% - 8px);height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}
+    .price-filter button{height:40px;padding:0 13px;border:1px solid rgba(79,131,255,.4);border-radius:10px;background:rgba(79,131,255,.13);color:#cfe0ff}
     .chips{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 22px}
     .chip{border:1px solid var(--line);border-radius:99px;padding:7px 17px;background:transparent;color:var(--muted);transition:.2s}
     .chip:hover,.chip[aria-pressed=true]{background:rgba(79,131,255,.16);border-color:rgba(79,131,255,.65);color:#cfe0ff}
@@ -122,6 +125,7 @@
           <option value="name">نام محصول</option>
         </select>
       </div>
+      <div class="price-filter" aria-label="فیلتر محدوده قیمت"><strong>محدوده قیمت (تومان)</strong><input id="minPrice" type="number" min="0" inputmode="numeric" placeholder="حداقل قیمت" aria-label="حداقل قیمت"><input id="maxPrice" type="number" min="0" inputmode="numeric" placeholder="حداکثر قیمت" aria-label="حداکثر قیمت"><button id="resetPrice" type="button">حذف فیلتر قیمت</button></div>
       <div class="chips" id="chips" aria-label="فیلتر دسته‌بندی"></div><div class="feature-tools"><button id="wishlistToggle" type="button">♡ علاقه‌مندی‌ها</button><button id="clearWishlist" type="button">پاک‌کردن علاقه‌مندی‌ها</button></div><div class="compare-box" id="compareBox"></div>
       <p class="results-line" id="results" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
@@ -147,10 +151,12 @@
   <script src="products.js"></script>
   <script>
     const fa = n => Number(n).toLocaleString("fa-IR");
-    const cart = {};
+    const cart = (() => { try { const saved = JSON.parse(localStorage.getItem("walletCart") || "{}"); return Object.fromEntries(Object.entries(saved).filter(([k,v]) => Number.isInteger(Number(k)) && Number(k) >= 0 && Number(k) < P.length && Number.isInteger(v) && v > 0)); } catch { return {}; } })();
     let cat = "همه";
     let query = "";
     let sortMode = "default";
+    let minPrice = 0;
+    let maxPrice = Infinity;
     const wishlist = new Set(JSON.parse(localStorage.getItem("walletWishlist") || "[]"));
     const comparison = new Set();
     let onlyWishlist = false;
@@ -167,7 +173,7 @@
       let list = P.map((x, k) => ({x, k})).filter(o => {
         const matchesCategory = cat === "همه" || o.x.c === cat;
         const haystack = (o.x.n + " " + o.x.c + " " + o.x.d).toLowerCase();
-        return matchesCategory && haystack.includes(query.toLowerCase()) && (!onlyWishlist || wishlist.has(o.k));
+        return matchesCategory && haystack.includes(query.toLowerCase()) && o.x.p >= minPrice && o.x.p <= maxPrice && (!onlyWishlist || wishlist.has(o.k));
       });
       if (sortMode === "low") list.sort((a,b) => a.x.p - b.x.p);
       if (sortMode === "high") list.sort((a,b) => b.x.p - a.x.p);
@@ -206,6 +212,7 @@
       box.innerHTML="<b>مقایسه محصولات</b><table><tr><th>ویژگی</th>"+ids.map(i=>"<th>"+P[i].n+"</th>").join("")+"</tr><tr><td>دسته‌بندی</td>"+ids.map(i=>"<td>"+P[i].c+"</td>").join("")+"</tr><tr><td>قیمت</td>"+ids.map(i=>"<td>"+fa(P[i].p)+" تومان</td>").join("")+"</tr><tr><td>توضیحات</td>"+ids.map(i=>"<td>"+P[i].d+"</td>").join("")+"</tr></table><button id=clearCompare type=button>پاک کردن مقایسه</button>";
       $("clearCompare").onclick=()=>{comparison.clear();grid();renderCompare();};
     }
+    function saveCart() { localStorage.setItem("walletCart", JSON.stringify(cart)); }
     function render() {
       const keys = Object.keys(cart);
       let count = 0, total = 0;
@@ -234,6 +241,7 @@
     function add(k, delta) {
       cart[k] = (cart[k] || 0) + delta;
       if (cart[k] <= 0) delete cart[k];
+      saveCart();
       $("done").textContent = "";
       render();
     }
@@ -248,6 +256,9 @@
     };
     $("search").addEventListener("input", e => { query = e.target.value.trim(); grid(); });
     $("sort").onchange = e => { sortMode = e.target.value; grid(); };
+    $("minPrice").oninput = e => { minPrice = e.target.value === "" ? 0 : Math.max(0, Number(e.target.value) || 0); if (maxPrice < minPrice) { maxPrice = minPrice; $("maxPrice").value = String(maxPrice); } grid(); };
+    $("maxPrice").oninput = e => { maxPrice = e.target.value === "" ? Infinity : Math.max(0, Number(e.target.value) || 0); if (maxPrice < minPrice) { minPrice = maxPrice; $("minPrice").value = String(minPrice); } grid(); };
+    $("resetPrice").onclick = () => { minPrice = 0; maxPrice = Infinity; $("minPrice").value = ""; $("maxPrice").value = ""; grid(); };
     $("wishlistToggle").onclick = () => { onlyWishlist = !onlyWishlist; $("wishlistToggle").textContent = onlyWishlist ? "نمایش همه محصولات" : "♡ علاقه‌مندی‌ها"; grid(); };
     $("clearWishlist").onclick = () => { wishlist.clear(); localStorage.setItem("walletWishlist", "[]"); onlyWishlist = false; grid(); };
     $("grid").onclick = e => {
@@ -264,6 +275,7 @@
     $("checkout").onclick = () => {
       if (!Object.keys(cart).length) { $("done").textContent = "ابتدا یک محصول به سبد اضافه کن."; return; }
       for (const k in cart) delete cart[k];
+      saveCart();
       render();
       $("done").textContent = "این بخش در حال حاضر نمایشی است و پرداخت واقعی انجام نمی‌دهد.";
     };
