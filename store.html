@@ -1,526 +1,135 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f1c">
+  <meta name="description" content="فروشگاه گجت و لوازم دیجیتال؛ هدفون، ساعت هوشمند، کیبورد و لوازم جانبی با قیمت شفاف.">
   <title>ولت | فروشگاه گجت و لوازم دیجیتال</title>
-  <meta name="claude:search"
-    content="Persian right-to-left online store for tech gadgets such as headphones, smartwatches, keyboards and power banks. Visitors filter products by category and add them to a slide-in cart that totals prices in toman. Dark theme with electric blue accents, similar to a modern electronics shop.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fafont/cdn/Dana/Dana.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fafont/cdn/DanaFN/DanaFN.css">
   <style>
-    :root {
-      --bg: #0a0f1c;
-      --surface: #121a2c;
-      --surface2: #18223a;
-      --line: #25324f;
-      --text: #e8edf8;
-      --muted: #93a0bd;
-      --accent: #4f83ff;
-      --accent-ink: #06122e;
-      --warm: #ffb454;
-      color-scheme: dark;
-      box-sizing: border-box;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px)
-    }
-
-
-    h1,
-    h2,
-    h3 {
-      text-align: center;
-    }
-
-    .card a {
-      color: inherit;
-      text-decoration: none;
-      display: block;
-    }
-
-    .description {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-
-    .description p {
-      text-align: center;
-      width: 100%;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-
-    html {
-      scroll-padding-top: env(safe-area-inset-top, 0px)
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: inherit
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
-      line-height: 1.8
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      cursor: pointer
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px
-    }
-
-    .wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 20px
-    }
-
-    header {
-      border-bottom: 1px solid var(--line)
-    }
-
-    header .wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      height: 64px
-    }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.4rem;
-      letter-spacing: -.5px
-    }
-
-    .logo span {
-      color: var(--accent)
-    }
-
-    .cart-btn {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 6px 16px;
-      display: flex;
-      gap: 10px;
-      align-items: center
-    }
-
-    .cart-btn[hidden] {
-      display: none
-    }
-
-    .cart-btn b {
-      background: var(--warm);
-      color: #2a1a00;
-      border-radius: 99px;
-      min-width: 24px;
-      height: 24px;
-      display: grid;
-      place-items: center;
-      font-size: .85rem
-    }
-
-    .hero {
-      padding: 72px 0 48px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 40px;
-      align-items: center
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      line-height: 1.35;
-      margin: 0 0 16px;
-      font-weight: 800
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 46ch;
-      margin: 0 0 28px
-    }
-
-    .cta {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 0;
-      border-radius: 10px;
-      padding: 12px 28px;
-      font-weight: 600
-    }
-
-    .spec {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px;
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      direction: ltr;
-      font-size: .9rem;
-      color: var(--muted)
-    }
-
-    .spec div {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--line)
-    }
-
-    .spec div:last-child {
-      border: 0
-    }
-
-    .spec em {
-      font-style: normal;
-      color: var(--text)
-    }
-
-    .chips {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 24px 0
-    }
-
-    .chip {
-      background: transparent;
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      padding: 4px 18px;
-      color: var(--muted)
-    }
-
-    .chip[aria-pressed="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 600
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-      padding-bottom: 64px
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column
-    }
-
-    .thumb {
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      position: relative;
-      /* مرجع برای عکسِ absolute */
-      flex-shrink: 0;
-      /* سافاری کادر رو کوچیک نکنه */
-      background: linear-gradient(135deg, var(--surface2), #0e1526);
-      display: grid;
-      place-items: center;
-      font-size: 3.4rem
-    }
-
-    .thumb img {
-      position: absolute;
-      inset: 0;
-      /* به هر چهار لبه بچسب */
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block
-    }
-
-    .body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1
-    }
-
-    .body h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      color: white;
-    }
-
-    .body small {
-      color: var(--muted)
-    }
-
-    .row {
-      margin-top: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 12px
-    }
-
-    .price {
-      font-weight: 800
-    }
-
-    .price small {
-      font-weight: 400
-    }
-
-    .add {
-      background: var(--surface2);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 4px 14px
-    }
-
-    .add:hover {
-      border-color: var(--accent)
-    }
-
-    aside {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      inset-inline-start: 0;
-      width: min(360px, 100%);
-      background: var(--surface);
-      border-inline-end: 1px solid var(--line);
-      transform: translateX(102%);
-      visibility: hidden;
-      transition: transform .25s, visibility .25s;
-      padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px));
-      display: flex;
-      flex-direction: column;
-      z-index: 20
-    }
-
-    aside.open {
-      transform: none;
-      visibility: visible
-    }
-
-    aside header {
-      border: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px
-    }
-
-    aside h2 {
-      margin: 0;
-      font-size: 1.2rem
-    }
-
-    .x {
-      background: none;
-      border: 0;
-      font-size: 1.4rem
-    }
-
-    #items {
-      flex: 1;
-      overflow: auto;
-      margin: 0;
-      padding: 0;
-      list-style: none
-    }
-
-    #items li {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line)
-    }
-
-    #items button {
-      background: none;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      width: 28px;
-      height: 28px
-    }
-
-    .empty {
-      color: var(--muted);
-      padding: 24px 0
-    }
-
-    .total {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 800;
-      padding: 16px 0
-    }
-
-    .done {
-      color: var(--warm);
-      min-height: 1.6em;
-      margin: 0 0 8px
-    }
-
-    @media(max-width:760px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 40px
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      aside {
-        transition: none
-      }
-    }
-  
-    /* Wallet Store — Dark Premium / Electric Blue refresh */
-    :root {
-      --text: #e8edf8;
-      --accent: #4f83ff;
-      --line: rgba(125, 155, 220, .20);
-    }
-    body {
-      background:
-        radial-gradient(ellipse at 50% -18%, rgba(50, 102, 220, .22), transparent 48%),
-        var(--bg);
-      color: var(--text);
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 15;
-      background: rgba(10, 15, 28, .86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-    .logo { color: #fff; }
-    .hero {
-      position: relative;
-      isolation: isolate;
-      margin: 34px 0 42px;
-      padding: clamp(42px, 7vw, 78px) clamp(22px, 5vw, 56px);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(79, 131, 255, .22), transparent 38%),
-        linear-gradient(135deg, rgba(24, 34, 58, .96), rgba(10, 15, 28, .98));
-      box-shadow: 0 24px 70px rgba(0, 0, 0, .24), inset 0 1px rgba(255,255,255,.04);
-    }
-    .hero h1 {
-      color: #fff;
-      letter-spacing: -.6px;
-      text-wrap: balance;
-    }
-    .hero p {
-      color: #b7c4df;
-      line-height: 2;
-      margin: 0 auto 28px;
-    }
-    .cta {
-      box-shadow: 0 8px 26px rgba(79, 131, 255, .24);
-      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
-    }
-    .cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(79, 131, 255, .34);
-      filter: brightness(1.08);
-    }
-    .chips { justify-content: center; }
-    .chip { transition: background .2s ease, border-color .2s ease, color .2s ease; }
-    .card {
-      border-color: rgba(125, 155, 220, .16);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, .12);
-      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
-    }
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(79, 131, 255, .62);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, .26), 0 0 0 1px rgba(79, 131, 255, .08);
-    }
-    .thumb { background: linear-gradient(145deg, #1b2947, #10182a); }
-    .thumb img { transition: transform .35s ease; }
-    .card:hover .thumb img { transform: scale(1.045); }
-    .body h3 { color: #f5f7ff; }
-    .price { color: #f5f7ff; }
-    .add {
-      border-color: rgba(79, 131, 255, .32);
-      transition: background .2s ease, border-color .2s ease;
-    }
-    .add:hover {
-      background: rgba(79, 131, 255, .16);
-      border-color: var(--accent);
-    }
-    aside {
-      box-shadow: 18px 0 60px rgba(0, 0, 0, .35);
-      border-inline-end-color: rgba(125, 155, 220, .22);
-    }
-    @media (max-width: 760px) {
-      .hero { margin: 20px 0 30px; border-radius: 18px; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .body { padding: 12px; }
-      .add { padding: 5px 10px; }
-    }
-    @media (max-width: 380px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
-    }
-
+    :root{--bg:#080d18;--surface:#111a2b;--surface2:#18243b;--line:rgba(143,169,224,.18);--text:#edf2ff;--muted:#9baac8;--accent:#4f83ff;--accent2:#79a5ff;--accent-ink:#06122e;--warm:#ffc36b;--radius:20px;color-scheme:dark;box-sizing:border-box;scroll-behavior:smooth}
+    *,*::before,*::after{box-sizing:inherit}
+    body{margin:0;background:radial-gradient(ellipse at 50% -18%,rgba(50,102,220,.2),transparent 48%),var(--bg);color:var(--text);font-family:"Dana","Dana FN",Tahoma,sans-serif;line-height:1.85}
+    button,input,select{font:inherit}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+    :focus-visible{outline:2px solid var(--accent2);outline-offset:4px}
+    .wrap{width:min(1120px,calc(100% - 36px));margin-inline:auto}
+    .site-header{position:sticky;top:0;z-index:30;background:rgba(8,13,24,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .logo{font-size:1.65rem;font-weight:900;letter-spacing:-1px}.logo span{color:var(--accent)}
+    .nav-note{color:var(--muted);font-size:.88rem}
+    .cart-btn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:8px 15px}
+    .cart-btn[hidden]{display:none}.cart-btn b{display:grid;place-items:center;min-width:24px;height:24px;border-radius:99px;background:var(--accent);color:white;font-size:.8rem}
+    .hero{position:relative;isolation:isolate;overflow:hidden;margin:34px 0 22px;padding:clamp(34px,6vw,72px);border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 12% 18%,rgba(79,131,255,.25),transparent 38%),linear-gradient(135deg,rgba(24,36,59,.98),rgba(9,15,28,.98));box-shadow:0 28px 80px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.05)}
+    .hero:after{content:"";position:absolute;z-index:-1;width:310px;height:310px;border:1px solid rgba(112,157,255,.12);border-radius:50%;inset-inline-end:-115px;top:-135px;box-shadow:0 0 0 35px rgba(112,157,255,.025),0 0 0 75px rgba(112,157,255,.02)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a9c4ff;background:rgba(79,131,255,.12);border:1px solid rgba(79,131,255,.24);border-radius:99px;padding:5px 13px;font-size:.82rem;font-weight:700}
+    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent)}
+    h1{max-width:720px;margin:18px 0 10px;color:#fff;font-size:clamp(2rem,5vw,3.55rem);line-height:1.35;font-weight:900;letter-spacing:-1.1px}
+    .hero p{max-width:620px;margin:0 0 25px;color:#b9c7e1;font-size:1.03rem}
+    .cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:12px;padding:12px 24px;background:linear-gradient(135deg,#6a98ff,#3f70ed);color:#fff;font-weight:800;box-shadow:0 10px 28px rgba(79,131,255,.25);transition:transform .2s,box-shadow .2s,filter .2s}
+    .cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(79,131,255,.35);filter:brightness(1.08)}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 48px}
+    .benefit{display:flex;align-items:center;gap:12px;padding:15px 17px;border:1px solid var(--line);border-radius:16px;background:rgba(17,26,43,.72)}
+    .benefit-icon{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:12px;background:rgba(79,131,255,.13);color:#8fb2ff;font-size:1.15rem}
+    .benefit strong{display:block;font-size:.92rem}.benefit small{display:block;color:var(--muted);font-size:.78rem}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .section-head h2{margin:0;font-size:1.55rem;font-weight:900}.section-head p{margin:3px 0 0;color:var(--muted);font-size:.88rem}
+    .tools{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;margin:20px 0 14px}
+    .search-wrap{position:relative}.search-wrap span{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+    .search,.sort{width:100%;height:50px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);padding:0 16px}
+    .search{padding-inline-start:44px}.search::placeholder{color:#8291b0}.sort{cursor:pointer}
+    .chips{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 22px}
+    .chip{border:1px solid var(--line);border-radius:99px;padding:7px 17px;background:transparent;color:var(--muted);transition:.2s}
+    .chip:hover,.chip[aria-pressed=true]{background:rgba(79,131,255,.16);border-color:rgba(79,131,255,.65);color:#cfe0ff}
+    .chip[aria-pressed=true]{font-weight:800}
+    .results-line{color:var(--muted);font-size:.82rem;margin:0 0 12px}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-bottom:72px}
+    .card{min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#141f33,#101827);box-shadow:0 12px 34px rgba(0,0,0,.13);transition:transform .24s,border-color .24s,box-shadow .24s}
+    .card:hover{transform:translateY(-6px);border-color:rgba(79,131,255,.62);box-shadow:0 20px 46px rgba(0,0,0,.3),0 0 0 1px rgba(79,131,255,.08)}
+    .thumb{position:relative;aspect-ratio:1/1;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#1c2b49,#101827);color:#8fa9dc;font-size:3rem}
+    .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+    .card:hover .thumb img{transform:scale(1.055)}
+    .category-tag{position:absolute;top:12px;inset-inline-start:12px;padding:4px 10px;border:1px solid rgba(255,255,255,.12);border-radius:99px;background:rgba(8,13,24,.76);color:#d8e4ff;font-size:.72rem;backdrop-filter:blur(8px)}
+    .card-body{display:flex;flex-direction:column;flex:1;padding:15px;gap:5px}
+    .card-title{margin:0;font-size:1rem;font-weight:800;line-height:1.7}.card-desc{margin:0;color:var(--muted);font-size:.82rem}
+    .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:15px}
+    .price{font-weight:900;color:#f5f7ff;white-space:nowrap;font-size:.95rem}.price small{font-weight:500;color:var(--muted);font-size:.72rem}
+    .add{border:1px solid rgba(79,131,255,.38);border-radius:10px;padding:7px 12px;background:rgba(79,131,255,.12);color:#cfe0ff;font-weight:700;white-space:nowrap;transition:.2s}
+    .add:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+    .empty-results{grid-column:1/-1;padding:42px 18px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+    .site-footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:.84rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:18px;align-items:center}.footer-brand{color:#fff;font-weight:900;font-size:1.1rem}.footer-brand span{color:var(--accent)}
+    .footer-links{display:flex;gap:18px;flex-wrap:wrap}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.56);opacity:0;visibility:hidden;transition:.25s;z-index:39}
+    .overlay.open{opacity:1;visibility:visible}
+    aside{position:fixed;z-index:40;inset-block:0;inset-inline-start:0;width:min(390px,100%);padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;background:#111a2b;border-inline-end:1px solid var(--line);box-shadow:18px 0 60px rgba(0,0,0,.4);transform:translateX(105%);visibility:hidden;transition:transform .28s,visibility .28s}
+    aside.open{transform:none;visibility:visible}aside header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}aside h2{margin:0;font-size:1.25rem}
+    .x{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);font-size:1.4rem}
+    #items{flex:1;overflow:auto;margin:0;padding:0;list-style:none}#items li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0;border-bottom:1px solid var(--line)}
+    #items button{width:29px;height:29px;border:1px solid var(--line);border-radius:8px;background:var(--surface2)}
+    .empty{color:var(--muted);padding:24px 0}.total{display:flex;justify-content:space-between;padding:16px 0;font-weight:900}
+    .done{min-height:1.6em;margin:0 0 8px;color:var(--warm);font-size:.88rem}
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:650px){.wrap{width:min(100% - 26px,1120px)}.nav{height:64px}.nav-note{display:none}.hero{margin:20px 0 14px;padding:32px 22px;border-radius:21px}.hero p{font-size:.94rem}.benefits{grid-template-columns:1fr;margin-bottom:36px}.benefit{padding:11px 14px}.tools{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card-body{padding:11px}.card-title{font-size:.88rem}.card-desc{font-size:.75rem}.price{font-size:.83rem}.add{padding:6px 9px;font-size:.78rem}.section-head h2{font-size:1.3rem}.footer-inner{align-items:flex-start;flex-direction:column}}
+    @media(max-width:360px){.grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
-
 <body>
-  <header>
-    <div class="wrap">
-      <div class="logo">ولت<span>.</span></div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="logo" href="index.html" aria-label="ولت، صفحه اصلی">ولت<span>.</span></a>
+      <span class="nav-note">تجربه‌ای تازه از خرید تکنولوژی</span>
       <button class="cart-btn" id="open" hidden aria-label="باز کردن سبد خرید">سبد خرید <b id="count">۰</b></button>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <div>
-        <h1>گجت‌های مورد نیاز روزانه </h1>
-        <div class="description">
-          <p>هدفون، ساعت هوشمند، کیبورد و لوازم جانبی؛ با قیمت شفاف به تومان و ارسال سریع.</p>
-        </div>
-        <button class="cta" id="shop">مشاهده محصولات</button>
-      </div>
+    <section class="hero reveal">
+      <span class="eyebrow">تکنولوژی، ساده‌تر از همیشه</span>
+      <h1>انتخاب هوشمندانه برای زندگی دیجیتال</h1>
+      <p>از گجت‌های روزمره تا لوازم جانبی کاربردی؛ محصولات مورد نیازت را با تجربه‌ای ساده، سریع و قیمت شفاف پیدا کن.</p>
+      <button class="cta" id="shop">مشاهده محصولات <span aria-hidden="true">←</span></button>
     </section>
 
-    <section id="products" aria-label="محصولات">
-      <div class="chips" id="chips"></div>
+    <section class="benefits reveal" aria-label="مزیت‌های فروشگاه">
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">✦</span><div><strong>انتخاب‌های کاربردی</strong><small>محصولات منتخب دنیای دیجیتال</small></div></div>
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">ت</span><div><strong>قیمت شفاف</strong><small>نمایش قیمت به تومان</small></div></div>
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">⌕</span><div><strong>پیدا کردن آسان</strong><small>جستجو و فیلتر سریع محصولات</small></div></div>
+    </section>
+
+    <section id="products" aria-label="محصولات فروشگاه">
+      <div class="section-head">
+        <div><h2>محصولات فروشگاه</h2><p>محصول مناسب خودت را پیدا کن.</p></div>
+      </div>
+      <div class="tools">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input class="search" id="search" type="search" placeholder="جستجوی نام یا دسته‌بندی محصول..." autocomplete="off" aria-label="جستجوی محصولات"></label>
+        <select class="sort" id="sort" aria-label="مرتب‌سازی محصولات">
+          <option value="default">مرتب‌سازی پیش‌فرض</option>
+          <option value="low">قیمت: از کم به زیاد</option>
+          <option value="high">قیمت: از زیاد به کم</option>
+          <option value="name">نام محصول</option>
+        </select>
+      </div>
+      <div class="chips" id="chips" aria-label="فیلتر دسته‌بندی"></div>
+      <p class="results-line" id="results" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
     </section>
   </main>
 
-  <aside id="cart" aria-label="سبد خرید">
-    <header>
-      <h2>سبد خرید</h2><button class="x" id="close" aria-label="بستن">×</button>
-    </header>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">ولت<span>.</span></div><div>انتخاب هوشمندانه برای زندگی دیجیتال</div></div>
+      <div class="footer-links"><a href="store.html">فروشگاه</a><a href="#products">محصولات</a><span>© ولت</span></div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside id="cart" aria-label="سبد خرید" aria-modal="true" role="dialog" aria-hidden="true">
+    <header><h2>سبد خرید</h2><button class="x" id="close" aria-label="بستن سبد خرید">×</button></header>
     <ul id="items"></ul>
     <div class="total"><span>جمع کل</span><span id="sum">۰ تومان</span></div>
     <p class="done" id="done" role="status"></p>
@@ -528,46 +137,127 @@
   </aside>
 
   <script src="products.js"></script>
-
   <script>
-
     const fa = n => Number(n).toLocaleString("fa-IR");
-    const cart = {}; let cat = "همه";
+    const cart = {};
+    let cat = "همه";
+    let query = "";
+    let sortMode = "default";
     const $ = id => document.getElementById(id);
+    const categories = ["همه", ...new Set(P.map(x => x.c))];
+
     function chips() {
-      const cs = ["همه", ...new Set(P.map(x => x.c))];
-      $("chips").innerHTML = cs.map(c => `<button class="chip" aria-pressed="${c === cat}" data-c="${c}">${c}</button>`).join("");
+      $("chips").innerHTML = categories.map(c =>
+        '<button class="chip" type="button" aria-pressed="' + (c === cat) + '" data-c="' + c + '">' + c + '</button>'
+      ).join("");
     }
+
+    function visibleProducts() {
+      let list = P.map((x, k) => ({x, k})).filter(o => {
+        const matchesCategory = cat === "همه" || o.x.c === cat;
+        const haystack = (o.x.n + " " + o.x.c + " " + o.x.d).toLowerCase();
+        return matchesCategory && haystack.includes(query.toLowerCase());
+      });
+      if (sortMode === "low") list.sort((a,b) => a.x.p - b.x.p);
+      if (sortMode === "high") list.sort((a,b) => b.x.p - a.x.p);
+      if (sortMode === "name") list.sort((a,b) => a.x.n.localeCompare(b.x.n, "fa"));
+      return list;
+    }
+
     function grid() {
-      $("grid").innerHTML = P.map((x, k) => ({ x, k })).filter(o => cat === "همه" || o.x.c === cat).map(({ x, k }) =>
-
-        `<article class="card"><a href="product.html?id=${k}"><div class="thumb">${x.i.includes("/") ? `<img src="${x.i}" alt="${x.n}">` : x.i}</div><div class="body"><h3><a href="product.html?id=${k}">${x.n}</a></h3></a><small>${x.d}</small><div class="row"><span class="price">${fa(x.p)} <small>تومان</small></span><button class="add" data-k="${k}">افزودن</button></div></div></article>`).join("");
-
+      const list = visibleProducts();
+      $("results").textContent = fa(list.length) + " محصول";
+      if (!list.length) {
+        $("grid").innerHTML = '<div class="empty-results">محصولی با این مشخصات پیدا نشد. عبارت جستجو یا فیلتر را تغییر بده.</div>';
+        return;
+      }
+      $("grid").innerHTML = list.map(({x,k}) => {
+        const media = x.i.includes("/") ? '<img loading="lazy" src="' + x.i + '" alt="' + x.n + '">' : x.i;
+        return '<article class="card reveal">' +
+          '<a href="product.html?id=' + k + '" aria-label="مشاهده ' + x.n + '">' +
+            '<div class="thumb">' + media + '<span class="category-tag">' + x.c + '</span></div>' +
+          '</a>' +
+          '<div class="card-body">' +
+            '<h3 class="card-title"><a href="product.html?id=' + k + '">' + x.n + '</a></h3>' +
+            '<p class="card-desc">' + x.d + '</p>' +
+            '<div class="card-bottom"><span class="price">' + fa(x.p) + ' <small>تومان</small></span>' +
+            '<button class="add" type="button" data-k="' + k + '">افزودن +</button></div>' +
+          '</div></article>';
+      }).join("");
+      observeReveals();
     }
 
     function render() {
-      const ks = Object.keys(cart);
-      let n = 0, s = 0;
-      $("items").innerHTML = ks.length ? ks.map(k => {
-        const q = cart[k], x = P[k]; n += q; s += q * x.p;
-        return `<li><div>${x.n}<br><small>${fa(x.p * q)} تومان</small></div><div><button data-m="${k}" aria-label="کم کردن">−</button> ${fa(q)} <button data-a="${k}" aria-label="زیاد کردن">+</button></div></li>`
-      }).join("") : `<li class="empty">سبد خرید خالی است. از فهرست محصولات، چیزی اضافه کنید.</li>`;
-      $("count").textContent = fa(n); $("open").hidden = n === 0; $("sum").textContent = fa(s) + " تومان";
+      const keys = Object.keys(cart);
+      let count = 0, total = 0;
+      $("items").innerHTML = keys.length ? keys.map(k => {
+        const qty = cart[k], product = P[k];
+        count += qty; total += qty * product.p;
+        return '<li><div>' + product.n + '<br><small>' + fa(product.p * qty) + ' تومان</small></div><div><button type="button" data-m="' + k + '" aria-label="کم کردن">−</button> ' + fa(qty) + ' <button type="button" data-a="' + k + '" aria-label="زیاد کردن">+</button></div></li>';
+      }).join("") : '<li class="empty">سبد خرید خالی است. از فهرست محصولات چیزی اضافه کن.</li>';
+      $("count").textContent = fa(count);
+      $("open").hidden = count === 0;
+      $("sum").textContent = fa(total) + " تومان";
     }
-    function add(k, d) { cart[k] = (cart[k] || 0) + d; if (cart[k] <= 0) delete cart[k]; $("done").textContent = ""; render() }
-    const panel = $("cart");
-    $("open").onclick = () => panel.classList.add("open");
-    $("close").onclick = () => panel.classList.remove("open");
-    $("shop").onclick = () => $("products").scrollIntoView({ behavior: "smooth" });
-    $("chips").onclick = e => { const c = e.target.dataset.c; if (c) { cat = c; chips(); grid() } };
-    $("grid").onclick = e => { const k = e.target.dataset.k; if (k !== undefined) { add(k, 1); panel.classList.add("open") } };
-    $("items").onclick = e => { const t = e.target; if (t.dataset.a) add(t.dataset.a, 1); if (t.dataset.m) add(t.dataset.m, -1) };
-    $("checkout").onclick = () => {
-      if (!Object.keys(cart).length) { $("done").textContent = "ابتدا یک محصول به سبد اضافه کنید."; return }
-      for (const k in cart) delete cart[k]; render(); $("done").textContent = "سفارش ثبت شد. (نسخه نمایشی)";
+
+    function openCart() {
+      $("cart").classList.add("open");
+      $("overlay").classList.add("open");
+      $("cart").setAttribute("aria-hidden", "false");
+      $("close").focus();
+    }
+    function closeCart() {
+      $("cart").classList.remove("open");
+      $("overlay").classList.remove("open");
+      $("cart").setAttribute("aria-hidden", "true");
+      $("open").focus();
+    }
+    function add(k, delta) {
+      cart[k] = (cart[k] || 0) + delta;
+      if (cart[k] <= 0) delete cart[k];
+      $("done").textContent = "";
+      render();
+    }
+
+    $("open").onclick = openCart;
+    $("close").onclick = closeCart;
+    $("overlay").onclick = closeCart;
+    $("shop").onclick = () => $("products").scrollIntoView({behavior:"smooth"});
+    $("chips").onclick = e => {
+      const value = e.target.dataset.c;
+      if (value) { cat = value; chips(); grid(); }
     };
-    chips(); grid(); render();
+    $("search").addEventListener("input", e => { query = e.target.value.trim(); grid(); });
+    $("sort").onchange = e => { sortMode = e.target.value; grid(); };
+    $("grid").onclick = e => {
+      const k = e.target.dataset.k;
+      if (k !== undefined) { add(k, 1); openCart(); }
+    };
+    $("items").onclick = e => {
+      const t = e.target;
+      if (t.dataset.a !== undefined) add(t.dataset.a, 1);
+      if (t.dataset.m !== undefined) add(t.dataset.m, -1);
+    };
+    $("checkout").onclick = () => {
+      if (!Object.keys(cart).length) { $("done").textContent = "ابتدا یک محصول به سبد اضافه کن."; return; }
+      for (const k in cart) delete cart[k];
+      render();
+      $("done").textContent = "این بخش در حال حاضر نمایشی است و پرداخت واقعی انجام نمی‌دهد.";
+    };
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && $("cart").classList.contains("open")) closeCart(); });
+
+    let revealObserver;
+    function observeReveals() {
+      const items = document.querySelectorAll(".reveal:not(.visible)");
+      if (!("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("visible")); return; }
+      if (!revealObserver) revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObserver.unobserve(entry.target); }
+        });
+      }, {threshold:.08});
+      items.forEach(el => revealObserver.observe(el));
+    }
+    chips(); grid(); render(); observeReveals();
   </script>
 </body>
-
 </html>
