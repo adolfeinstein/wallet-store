@@ -203,7 +203,7 @@
       const box=$("compareBox"), ids=[...comparison];
       if(!ids.length){box.classList.remove("open");box.innerHTML="";return;}
       box.classList.add("open");
-      box.innerHTML="<b>مقایسه محصولات</b><table><tr><th>ویژگی</th>"+ids.map(i=>"<th>"+P[i].n+"</th>").join("")+"</tr><tr><td>دسته‌بندی</td>"+ids.map(i=>"<td>"+P[i].c+"</td>").join("")+"</tr><tr><td>قیمت</td>"+ids.map(i=>"<td>"+fa(P[i].p)+" تومان</td>").join("")+"</tr><tr><td>توضیحات</td>"+ids.map(i=>"<td>"+P[i].d+"</td>").join("")+"</tr></table><button id="clearCompare" type="button">پاک کردن مقایسه</button>";
+      box.innerHTML="<b>مقایسه محصولات</b><table><tr><th>ویژگی</th>"+ids.map(i=>"<th>"+P[i].n+"</th>").join("")+"</tr><tr><td>دسته‌بندی</td>"+ids.map(i=>"<td>"+P[i].c+"</td>").join("")+"</tr><tr><td>قیمت</td>"+ids.map(i=>"<td>"+fa(P[i].p)+" تومان</td>").join("")+"</tr><tr><td>توضیحات</td>"+ids.map(i=>"<td>"+P[i].d+"</td>").join("")+"</tr></table><button id=clearCompare type=button>پاک کردن مقایسه</button>";
       $("clearCompare").onclick=()=>{comparison.clear();grid();renderCompare();};
     }
     function render() {
