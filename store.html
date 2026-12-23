@@ -76,7 +76,15 @@
     @media(max-width:650px){.wrap{width:min(100% - 26px,1120px)}.nav{height:64px}.nav-note{display:none}.hero{margin:20px 0 14px;padding:32px 22px;border-radius:21px}.hero p{font-size:.94rem}.benefits{grid-template-columns:1fr;margin-bottom:36px}.benefit{padding:11px 14px}.tools{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card-body{padding:11px}.card-title{font-size:.88rem}.card-desc{font-size:.75rem}.price{font-size:.83rem}.add{padding:6px 9px;font-size:.78rem}.section-head h2{font-size:1.3rem}.footer-inner{align-items:flex-start;flex-direction:column}}
     @media(max-width:360px){.grid{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  </style>
+  
+.feature-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.feature-tools button{border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);padding:9px 14px;font:inherit;cursor:pointer}
+.feature-tools .active{border-color:var(--accent);background:rgba(79,131,255,.2)}
+.compare-box{display:none;margin:12px 0 24px;padding:15px;border:1px solid rgba(79,131,255,.4);border-radius:15px;background:var(--surface)}
+.compare-box.open{display:block}.compare-box table{width:100%;border-collapse:collapse}.compare-box td,.compare-box th{padding:9px;border-bottom:1px solid var(--line);text-align:right}
+.card-extra{display:flex;gap:8px;margin-top:10px}.card-extra button{flex:1;border:1px solid var(--line);border-radius:9px;background:rgba(79,131,255,.1);color:#cfe0ff;padding:7px;font:inherit;font-size:.78rem;cursor:pointer}
+.card-extra button.active{background:rgba(79,131,255,.3);border-color:var(--accent)}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -114,7 +122,7 @@
           <option value="name">نام محصول</option>
         </select>
       </div>
-      <div class="chips" id="chips" aria-label="فیلتر دسته‌بندی"></div>
+      <div class="chips" id="chips" aria-label="فیلتر دسته‌بندی"></div><div class="feature-tools"><button id="wishlistToggle" type="button">♡ علاقه‌مندی‌ها</button><button id="clearWishlist" type="button">پاک‌کردن علاقه‌مندی‌ها</button></div><div class="compare-box" id="compareBox"></div>
       <p class="results-line" id="results" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
     </section>
@@ -143,6 +151,9 @@
     let cat = "همه";
     let query = "";
     let sortMode = "default";
+    const wishlist = new Set(JSON.parse(localStorage.getItem("walletWishlist") || "[]"));
+    const comparison = new Set();
+    let onlyWishlist = false;
     const $ = id => document.getElementById(id);
     const categories = ["همه", ...new Set(P.map(x => x.c))];
 
@@ -156,7 +167,7 @@
       let list = P.map((x, k) => ({x, k})).filter(o => {
         const matchesCategory = cat === "همه" || o.x.c === cat;
         const haystack = (o.x.n + " " + o.x.c + " " + o.x.d).toLowerCase();
-        return matchesCategory && haystack.includes(query.toLowerCase());
+        return matchesCategory && haystack.includes(query.toLowerCase()) && (!onlyWishlist || wishlist.has(o.k));
       });
       if (sortMode === "low") list.sort((a,b) => a.x.p - b.x.p);
       if (sortMode === "high") list.sort((a,b) => b.x.p - a.x.p);
@@ -182,11 +193,19 @@
             '<p class="card-desc">' + x.d + '</p>' +
             '<div class="card-bottom"><span class="price">' + fa(x.p) + ' <small>تومان</small></span>' +
             '<button class="add" type="button" data-k="' + k + '">افزودن +</button></div>' +
+            '<div class="card-extra"><button type="button" data-w="' + k + '" class="' + (wishlist.has(k) ? 'active' : '') + '">' + (wishlist.has(k) ? '♥ ذخیره‌شده' : '♡ علاقه‌مندی') + '</button><button type="button" data-c="' + k + '" class="' + (comparison.has(k) ? 'active' : '') + '">⇄ مقایسه</button></div>' +
           '</div></article>';
       }).join("");
       observeReveals();
     }
 
+    function renderCompare() {
+      const box=$("compareBox"), ids=[...comparison];
+      if(!ids.length){box.classList.remove("open");box.innerHTML="";return;}
+      box.classList.add("open");
+      box.innerHTML="<b>مقایسه محصولات</b><table><tr><th>ویژگی</th>"+ids.map(i=>"<th>"+P[i].n+"</th>").join("")+"</tr><tr><td>دسته‌بندی</td>"+ids.map(i=>"<td>"+P[i].c+"</td>").join("")+"</tr><tr><td>قیمت</td>"+ids.map(i=>"<td>"+fa(P[i].p)+" تومان</td>").join("")+"</tr><tr><td>توضیحات</td>"+ids.map(i=>"<td>"+P[i].d+"</td>").join("")+"</tr></table><button id=clearCompare type=button>پاک کردن مقایسه</button>";
+      $("clearCompare").onclick=()=>{comparison.clear();grid();renderCompare();};
+    }
     function render() {
       const keys = Object.keys(cart);
       let count = 0, total = 0;
@@ -229,7 +248,11 @@
     };
     $("search").addEventListener("input", e => { query = e.target.value.trim(); grid(); });
     $("sort").onchange = e => { sortMode = e.target.value; grid(); };
+    $("wishlistToggle").onclick = () => { onlyWishlist = !onlyWishlist; $("wishlistToggle").textContent = onlyWishlist ? "نمایش همه محصولات" : "♡ علاقه‌مندی‌ها"; grid(); };
+    $("clearWishlist").onclick = () => { wishlist.clear(); localStorage.setItem("walletWishlist", "[]"); onlyWishlist = false; grid(); };
     $("grid").onclick = e => {
+      if (e.target.dataset.w !== undefined) { const id=Number(e.target.dataset.w); wishlist.has(id)?wishlist.delete(id):wishlist.add(id); localStorage.setItem("walletWishlist",JSON.stringify([...wishlist])); grid(); return; }
+      if (e.target.dataset.c !== undefined) { const id=Number(e.target.dataset.c); if(comparison.has(id)) comparison.delete(id); else if(comparison.size<3) comparison.add(id); else { alert("حداکثر سه محصول را مقایسه کن."); return; } grid(); renderCompare(); return; }
       const k = e.target.dataset.k;
       if (k !== undefined) { add(k, 1); openCart(); }
     };
